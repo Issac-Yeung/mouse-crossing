@@ -9,7 +9,7 @@ class Mesh3{constructor(){this.p=[];this.n=[];this.c=[]}
   cyl(r1,r2,h,x,y,z,col,s=8,rx=0,rz=0){return this.at(new T.CylinderGeometry(r1,r2,h,s),col,x,y,z,rx,0,rz)}
   geo(){const g=new T.BufferGeometry();for(const[k,a]of[['position',this.p],['normal',this.n],['color',this.c]])g.setAttribute(k,new T.Float32BufferAttribute(a,3));return g}}
 const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
-const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=8;t.encoding=T.sRGBEncoding;return t};
+const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=Kit.lite?2:8;t.encoding=T.sRGBEncoding;return t};
 const cheese=()=>{const s=new T.Shape;s.moveTo(-.5,0);s.lineTo(.55,-.36);s.quadraticCurveTo(.68,0,.55,.36);s.closePath();const hole=(x,y,r)=>{const h=new T.Path;h.absarc(x,y,r,0,7,true);s.holes.push(h)};hole(.1,-.05,.07);hole(.38,.14,.09);hole(.36,-.17,.055);const g=new T.ExtrudeGeometry(s,{depth:.36,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:3,curveSegments:14});g.rotateX(-Math.PI/2);return g};
 // ---- signs: 16 tall ones on top, 32 wide fascias below
 const TALL={hk:'藥房 茶餐廳 金行 麻雀館 涼茶舖 海味 酒家 桑拿 押 鐘錶 眼鏡 髮廊 跌打 影印 粥麵 糖水'.split(' '),van:'Coffee Sushi Books Noodles Cycles Bakery Records Tea Pizza Hotel Pharmacy Barber Ramen Deli Vinyl Bar'.split(' '),wpg:'Diner Perogies Hotel Hardware Bakery Skates Coffee Theatre Tavern Books Parkas Deli Barber Music Pharmacy Grill'.split(' ')};
