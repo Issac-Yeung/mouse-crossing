@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:3px}
 #left{position:absolute;display:grid;gap:9px;justify-items:start;max-width:58%}
 #score{font-size:40px;background:#15120fd0;border-radius:6px;padding:3px 12px 5px;text-shadow:none}#score small{font-size:18px}
 #times{display:grid;gap:1px;background:#15120fd0;border-radius:6px;padding:5px 12px 6px;text-shadow:none;font:600 19px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}#times span{display:flex;justify-content:space-between;gap:10px}#times b{font-weight:700;font-variant-numeric:tabular-nums}#times span+span b{color:var(--cheese)}
+#tip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#0f8a4b;color:#fff;border:2px solid #fff;border-radius:6px;padding:5px 12px 6px;text-shadow:none;white-space:nowrap;font:700 21px/1.1 "Barlow Condensed","PingFang HK","Noto Sans HK",sans-serif;font-variant-numeric:tabular-nums}#tip.hot{background:var(--red)}#tip.in{background:#fff;color:#0b5a3c;border-color:#0f8a4b}.touch.auto #tip{bottom:146px}
 #lives{display:flex;gap:5px;background:#15120fd0;border-radius:6px;padding:7px 10px 5px}#lives svg{width:27px;height:22px}#lives .off{opacity:.25}
 #right{position:absolute;right:16px;display:grid;justify-items:end;gap:8px}
 #map{width:132px;height:132px;border-radius:50%;border:3px solid #fff;background:#444}
@@ -56,7 +57,7 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:3px}
 @media(max-aspect-ratio:1){.panel{background:linear-gradient(#0000 22%,#17100fd6 52%,#17100ff2)}#stop{background:#17100fc0}}
 #cities{max-width:640px}
 @media(max-width:520px){#tools{flex-direction:column;align-items:flex-end}#map{width:98px;height:98px}#score{font-size:32px}.sign{font-size:17px}#goal{bottom:14px;left:16px;transform:none}#run{bottom:112px}#say{font-size:30px;top:36%}#cities{gap:12px}#cities button{font-size:21px;padding:7px 12px}}
-@media(max-height:480px){#times{font-size:16px;padding:3px 10px 4px}#left{gap:6px}.panel{justify-content:flex-start;gap:10px}.panel h1{font-size:38px}#map{width:88px;height:88px}}
+@media(max-height:480px){.touch.auto #tip{bottom:auto;top:16px;left:58%}#times{font-size:16px;padding:3px 10px 4px}#left{gap:6px}.panel{justify-content:flex-start;gap:10px}.panel h1{font-size:38px}#map{width:88px;height:88px}}
 body:not(.touch) .mall #goal,body:not(.touch).auto #goal{left:16px;transform:none}
 </style></head>
 <body>
@@ -65,24 +66,24 @@ body:not(.touch) .mall #goal,body:not(.touch).auto #goal{left:16px;transform:non
   <div id="veil"></div><div id="dead"></div><div id="warn"></div><div id="wl"></div><div id="wr"></div>
   <div id="left"><div class="sign" id="street"></div><div class="big" id="score">0</div><div id="times"><span>Time <b id="now">0:00.0</b></span><span>Best <b id="bestT">none</b></span></div><div id="lives"></div></div>
   <div id="right"><canvas id="map" width="264" height="264"></canvas><div id="tools"><button id="cam">Mouse eyes</button><button id="music">Music on</button><button id="mute">Sound on</button><button id="pause">Pause</button></div></div>
-  <div class="big" id="say" role="status"></div>
+  <div class="big" id="say" role="status"></div><div id="tip" hidden></div>
   <div id="goal"><svg id="arrow" viewBox="-20 -20 40 40"><path d="M0-17 13 13 0 6-13 13Z" fill="#ffc928"/></svg><div><b id="dist"></b><span id="where"></span><div id="dash"><i></i></div></div></div>
 </div>
 <div id="touch"><div id="stick"><i></i></div><div class="side" id="sl"><svg viewBox="-20 -20 40 40"><path d="M-9 0 6-10V10Z" fill="#fff"/></svg></div><div class="side" id="sr"><svg viewBox="-20 -20 40 40"><path d="M9 0-6-10V10Z" fill="#fff"/></svg></div><button id="jump">Jump</button><button id="run">Dash</button></div>
 <section class="panel" id="menu">
   <h1>Mouse Crossing</h1>
-  <p>You are a mouse, and people hate mice. Run 500 m home through the mall, past shoppers, security and cleaners. When a red ring appears, move. Run through a green HIDE spot, or under a table or rack, and they lose you. Beat your best time home.</p>
+  <p>You are a mouse, and people hate mice. Run 500 m home through the mall, past shoppers, security and cleaners. When a red ring appears, move. Run through a green 躲 HIDE tunnel and they lose you. You can also slip into any shop and let go: the mouse hides there for up to 4 seconds. Beat your best time home.</p>
   <div id="cities"></div>
   <div class="row"><button class="go" id="play" disabled>Loading…</button><span id="best"></span></div>
   <p id="how">You see through the mouse’s eyes. Run with WASD or the arrow keys, look with the mouse or by dragging, and hold Shift or Space to dash. Follow the golden trail. V switches to a chase view, P pauses.</p>
-  <p id="credit">The mall, its shops and its people are invented. People: <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a> (MIT). Sky light: <a href="https://polyhaven.com/hdris">Poly Haven</a>, CC0.</p>
+  <p id="credit">The mall, its shops and its people are invented. People: <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a> (MIT). Sky light: <a href="https://polyhaven.com/hdris">Poly Haven</a>, CC0. Version 3.</p>
 </section>
 <section class="panel" id="stop" hidden><h2 id="stopT"></h2><p id="stopP"></p><div class="row"><button class="go" id="again"></button><button class="alt" id="quit">Menu</button></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="sound.js"></script>
-<script src="kit.js"></script>
-<script src="art.js"></script>
-<script src="mall.js"></script>
-<script src="city.js"></script>
-<script src="game.js"></script>
+<script src="sound.js?v=3"></script>
+<script src="kit.js?v=3"></script>
+<script src="art.js?v=3"></script>
+<script src="mall.js?v=3"></script>
+<script src="city.js?v=3"></script>
+<script src="game.js?v=3"></script>
 </body></html>
